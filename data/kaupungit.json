@@ -1,0 +1,675 @@
+{
+  "Helsinki": {
+    "energia_hinta_eur_per_mwh": 63.7658,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      97.01,
+      96.79,
+      78.81,
+      68.0,
+      42.19,
+      34.92,
+      32.35,
+      34.24,
+      46.69,
+      67.45,
+      79.13,
+      87.61
+    ]
+  },
+  "Järvenpää ja Tuusula": {
+    "energia_hinta_eur_per_mwh": 73.245,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      105.33,
+      105.33,
+      90.53,
+      77.37,
+      59.26,
+      36.21,
+      36.21,
+      36.21,
+      59.26,
+      77.37,
+      90.53,
+      105.33
+    ]
+  },
+  "Loviisa": {
+    "energia_hinta_eur_per_mwh": 83.0,
+    "alv_sisaltyy": false
+  },
+  "Espoo": {
+    "energia_hinta_eur_per_mwh": 45.75,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      65.0,
+      65.0,
+      58.0,
+      46.0,
+      34.0,
+      27.0,
+      27.0,
+      27.0,
+      33.0,
+      48.0,
+      56.0,
+      63.0
+    ]
+  },
+  "Vantaa": {
+    "energia_hinta_eur_per_mwh": 34.74,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      58.39,
+      58.39,
+      41.65,
+      22.63,
+      22.63,
+      22.63,
+      22.63,
+      22.63,
+      22.63,
+      22.63,
+      41.65,
+      58.39
+    ]
+  },
+  "Kerava": {
+    "energia_hinta_eur_per_mwh": 78.4223,
+    "alv_sisaltyy": false
+  },
+  "Mäntsälä, Ruusutarhat ja keskusta": {
+    "energia_hinta_eur_per_mwh": 86.5667,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      89.9,
+      89.9,
+      89.9,
+      89.9,
+      79.9,
+      79.9,
+      79.9,
+      79.9,
+      89.9,
+      89.9,
+      89.9,
+      89.9
+    ]
+  },
+  "Tammisaari": {
+    "energia_hinta_eur_per_mwh": 71.1315,
+    "alv_sisaltyy": false
+  },
+  "Porvoo (PBElämpö)": {
+    "energia_hinta_eur_per_mwh": 73.004,
+    "alv_sisaltyy": false
+  },
+  "Porvoo (PBEvakaa)": {
+    "energia_hinta_eur_per_mwh": 49.3307,
+    "alv_sisaltyy": false
+  },
+  "Pori": {
+    "energia_hinta_eur_per_mwh": 47.21,
+    "alv_sisaltyy": false
+  },
+  "Ulvila": {
+    "energia_hinta_eur_per_mwh": 61.61,
+    "alv_sisaltyy": false
+  },
+  "Lahti Teholämpö": {
+    "energia_hinta_eur_per_mwh": 59.26,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      78.67,
+      78.67,
+      78.67,
+      55.99,
+      55.99,
+      31.27,
+      31.27,
+      31.27,
+      55.99,
+      55.99,
+      78.67,
+      78.67
+    ]
+  },
+  "Eura": {
+    "energia_hinta_eur_per_mwh": 82.28,
+    "alv_sisaltyy": false
+  },
+  "Lahti Tasalämpö": {
+    "energia_hinta_eur_per_mwh": 45.625,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      60.57,
+      60.57,
+      60.57,
+      43.11,
+      43.11,
+      24.07,
+      24.07,
+      24.07,
+      43.11,
+      43.11,
+      60.57,
+      60.57
+    ]
+  },
+  "Tampere": {
+    "energia_hinta_eur_per_mwh": 52.6833,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      76.6,
+      76.6,
+      66.1,
+      54.6,
+      32.2,
+      32.2,
+      32.2,
+      32.2,
+      32.2,
+      54.6,
+      66.1,
+      76.6
+    ]
+  },
+  "Kauhajoki": {
+    "energia_hinta_eur_per_mwh": 62.18,
+    "alv_sisaltyy": false
+  },
+  "Rauma": {
+    "energia_hinta_eur_per_mwh": 53.78,
+    "alv_sisaltyy": false
+  },
+  "Kankaanpää (normaaliasiakas)": {
+    "energia_hinta_eur_per_mwh": 48.75,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      68.0,
+      68.0,
+      68.0,
+      51.0,
+      32.0,
+      32.0,
+      32.0,
+      32.0,
+      32.0,
+      51.0,
+      51.0,
+      68.0
+    ]
+  },
+  "Kouvola": {
+    "energia_hinta_eur_per_mwh": 71.65,
+    "alv_sisaltyy": false
+  },
+  "Hausjärvi": {
+    "energia_hinta_eur_per_mwh": 101.46,
+    "alv_sisaltyy": false
+  },
+  "Valkeakoski": {
+    "energia_hinta_eur_per_mwh": 86.6,
+    "alv_sisaltyy": false
+  },
+  "Joensuu": {
+    "energia_hinta_eur_per_mwh": 56.2875,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      83.49,
+      83.49,
+      83.49,
+      58.38,
+      33.27,
+      33.27,
+      33.27,
+      33.27,
+      33.27,
+      58.38,
+      58.38,
+      83.49
+    ]
+  },
+  "Tahkovuori": {
+    "energia_hinta_eur_per_mwh": 81.64,
+    "alv_sisaltyy": false
+  },
+  "Kajaani": {
+    "energia_hinta_eur_per_mwh": 62.0458,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      79.2988,
+      79.2988,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      56.2948,
+      79.2988
+    ]
+  },
+  "Turku (Turku Energia)": {
+    "energia_hinta_eur_per_mwh": 69.8267,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      82.1673,
+      82.1673,
+      74.0637,
+      74.0637,
+      74.0637,
+      52.502,
+      52.502,
+      52.502,
+      70.5737,
+      70.5737,
+      70.5737,
+      82.1673
+    ]
+  },
+  "Kaarina": {
+    "energia_hinta_eur_per_mwh": 69.8267,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      82.1673,
+      82.1673,
+      74.0637,
+      74.0637,
+      74.0637,
+      52.502,
+      52.502,
+      52.502,
+      70.5737,
+      70.5737,
+      70.5737,
+      82.1673
+    ]
+  },
+  "Raisio": {
+    "energia_hinta_eur_per_mwh": 69.8267,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      82.1673,
+      82.1673,
+      74.0637,
+      74.0637,
+      74.0637,
+      52.502,
+      52.502,
+      52.502,
+      70.5737,
+      70.5737,
+      70.5737,
+      82.1673
+    ]
+  },
+  "Naantali": {
+    "energia_hinta_eur_per_mwh": 69.8267,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      82.1673,
+      82.1673,
+      74.0637,
+      74.0637,
+      74.0637,
+      52.502,
+      52.502,
+      52.502,
+      70.5737,
+      70.5737,
+      70.5737,
+      82.1673
+    ]
+  },
+  "Nurmijärvi": {
+    "energia_hinta_eur_per_mwh": 73.39,
+    "alv_sisaltyy": false
+  },
+  "Kangasala": {
+    "energia_hinta_eur_per_mwh": 70.0,
+    "alv_sisaltyy": false
+  },
+  "Hyvinkää": {
+    "energia_hinta_eur_per_mwh": 65.04,
+    "alv_sisaltyy": false
+  },
+  "Kirkkonummi (Fortum)": {
+    "energia_hinta_eur_per_mwh": 45.75,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      65.0,
+      65.0,
+      58.0,
+      46.0,
+      34.0,
+      27.0,
+      27.0,
+      27.0,
+      33.0,
+      48.0,
+      56.0,
+      63.0
+    ]
+  },
+  "Lohja": {
+    "energia_hinta_eur_per_mwh": 85.0,
+    "alv_sisaltyy": false
+  },
+  "Seinäjoki": {
+    "energia_hinta_eur_per_mwh": 70.4839,
+    "alv_sisaltyy": false
+  },
+  "Ikaalinen": {
+    "energia_hinta_eur_per_mwh": 72.595,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (kaksi hintaa, painotettu keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      79.42,
+      79.42,
+      79.42,
+      79.42,
+      63.04,
+      63.04,
+      63.04,
+      63.04,
+      63.04,
+      79.42,
+      79.42,
+      79.42
+    ],
+    "kesahinta_eur_per_mwh": 63.04,
+    "kesakuukaudet": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "talvihinta_eur_per_mwh": 79.42
+  },
+  "Hämeenlinna": {
+    "energia_hinta_eur_per_mwh": 81.0279,
+    "alv_sisaltyy": false
+  },
+  "Rovaniemi, keskusta (Tyyni)": {
+    "energia_hinta_eur_per_mwh": 50.8,
+    "alv_sisaltyy": false
+  },
+  "Rovaniemi, keskusta (Valpas)": {
+    "energia_hinta_eur_per_mwh": 65.8833,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (kaksi hintaa, painotettu keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      78.6,
+      78.6,
+      78.6,
+      56.8,
+      56.8,
+      56.8,
+      56.8,
+      56.8,
+      56.8,
+      56.8,
+      78.6,
+      78.6
+    ],
+    "kesahinta_eur_per_mwh": 56.8,
+    "kesakuukaudet": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "talvihinta_eur_per_mwh": 78.6
+  },
+  "Jyväskylä (Loimua)": {
+    "energia_hinta_eur_per_mwh": 79.6414,
+    "alv_sisaltyy": false
+  },
+  "Jyväskylä (Alva)": {
+    "energia_hinta_eur_per_mwh": 55.57,
+    "alv_sisaltyy": false
+  },
+  "Hämeenkyrö": {
+    "energia_hinta_eur_per_mwh": 81.6592,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (kaksi hintaa, painotettu keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      85.83,
+      85.83,
+      85.83,
+      78.68,
+      78.68,
+      78.68,
+      78.68,
+      78.68,
+      78.68,
+      78.68,
+      85.83,
+      85.83
+    ],
+    "kesahinta_eur_per_mwh": 78.68,
+    "kesakuukaudet": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "talvihinta_eur_per_mwh": 85.83
+  },
+  "Loimaa": {
+    "energia_hinta_eur_per_mwh": 63.75,
+    "alv_sisaltyy": false
+  },
+  "Kuopio": {
+    "energia_hinta_eur_per_mwh": 59.6825,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      71.52,
+      71.52,
+      62.35,
+      62.35,
+      62.35,
+      42.51,
+      42.51,
+      42.51,
+      62.35,
+      62.35,
+      62.35,
+      71.52
+    ]
+  },
+  "Heinola": {
+    "energia_hinta_eur_per_mwh": 85.3227,
+    "alv_sisaltyy": false
+  },
+  "Nokia (Leppäkoski)": {
+    "energia_hinta_eur_per_mwh": 66.0267,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (kaksi hintaa, painotettu keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      73.51,
+      73.51,
+      73.51,
+      73.51,
+      55.55,
+      55.55,
+      55.55,
+      55.55,
+      55.55,
+      73.51,
+      73.51,
+      73.51
+    ],
+    "kesahinta_eur_per_mwh": 55.55,
+    "kesakuukaudet": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "talvihinta_eur_per_mwh": 73.51
+  },
+  "Forssa": {
+    "energia_hinta_eur_per_mwh": 75.9592,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      89.38,
+      89.38,
+      89.38,
+      76.47,
+      76.47,
+      54.93,
+      54.93,
+      54.93,
+      76.47,
+      76.47,
+      86.35,
+      86.35
+    ]
+  },
+  "Lappeenranta": {
+    "energia_hinta_eur_per_mwh": 66.13,
+    "alv_sisaltyy": false
+  },
+  "Oulu": {
+    "energia_hinta_eur_per_mwh": 83.96,
+    "alv_sisaltyy": false
+  },
+  "Turku (Varissuon Lämpö)": {
+    "energia_hinta_eur_per_mwh": 36.2903,
+    "alv_sisaltyy": false
+  },
+  "Vaasa": {
+    "energia_hinta_eur_per_mwh": 52.76,
+    "alv_sisaltyy": false
+  },
+  "Nummela": {
+    "energia_hinta_eur_per_mwh": 83.21,
+    "alv_sisaltyy": false
+  },
+  "Laitila": {
+    "energia_hinta_eur_per_mwh": 94.41,
+    "alv_sisaltyy": false
+  },
+  "Imatra": {
+    "energia_hinta_eur_per_mwh": 69.56,
+    "alv_sisaltyy": false
+  },
+  "Somero": {
+    "energia_hinta_eur_per_mwh": 79.01,
+    "alv_sisaltyy": false
+  },
+  "Kokkola": {
+    "energia_hinta_eur_per_mwh": 52.59,
+    "alv_sisaltyy": false
+  },
+  "Kemi (Kemin Energia ja Vesi Oy)": {
+    "energia_hinta_eur_per_mwh": 71.4741,
+    "alv_sisaltyy": false
+  },
+  "Kemi (Nevel)": {
+    "energia_hinta_eur_per_mwh": 75.9,
+    "alv_sisaltyy": false
+  },
+  "Kotka": {
+    "energia_hinta_eur_per_mwh": 64.75,
+    "alv_sisaltyy": false
+  },
+  "Savonlinna": {
+    "energia_hinta_eur_per_mwh": 67.0578,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      76.3426,
+      76.3426,
+      76.3426,
+      67.1873,
+      67.1873,
+      51.4104,
+      51.4104,
+      51.4104,
+      67.1873,
+      67.1873,
+      76.3426,
+      76.3426
+    ]
+  },
+  "Mikkeli": {
+    "energia_hinta_eur_per_mwh": 67.6428,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (12 kk keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      76.7331,
+      76.7331,
+      76.7331,
+      71.1554,
+      71.1554,
+      47.8088,
+      47.8088,
+      47.8088,
+      71.1554,
+      71.1554,
+      76.7331,
+      76.7331
+    ]
+  },
+  "Riihimäki": {
+    "energia_hinta_eur_per_mwh": 70.78,
+    "alv_sisaltyy": false,
+    "hinnoittelu": "kausi (kaksi hintaa, painotettu keskiarvo, ALV 0%)",
+    "kausihinnat_eur_per_mwh": [
+      73.93,
+      73.93,
+      73.93,
+      67.63,
+      67.63,
+      67.63,
+      67.63,
+      67.63,
+      67.63,
+      73.93,
+      73.93,
+      73.93
+    ],
+    "kesahinta_eur_per_mwh": 67.63,
+    "kesakuukaudet": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "talvihinta_eur_per_mwh": 73.93
+  }
+}

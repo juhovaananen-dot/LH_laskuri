@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LH-Laskuri{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🔥 LH-Laskuri — Kaukolämmön säästölaskuri</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Laskuri</a>
+            <a href="{{ url_for('laskelmat_sivu') }}">Tallennetut laskelmat</a>
+            <a href="{{ url_for('hinnat_sivu') }}">Hinnat</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

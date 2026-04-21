@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Hinnat — LH-Laskuri{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Kaupunkikohtaiset kaukolämmön hinnat (ALV 0&nbsp;%)</h2>
+    <div class="info-box">
+        Ylläpidä tässä kaupungeittain kaukolämmön hinta <strong>€/MWh, ALV 0&nbsp;%</strong>. Muokatut arvot
+        tallentuvat pysyvästi tiedostoon <code>data/kaupungit.json</code>.
+        Hinnat päivittyvät myös laskurin hintakenttään. Kausihinnoitelluissa kaupungeissa
+        käytetään 12 kk keskiarvoa.
+    </div>
+
+    <form id="hinnatForm">
+        <table>
+            <thead>
+                <tr>
+                    <th>Kaupunki</th>
+                    <th style="text-align:right; width:200px">Hinta (€/MWh, ALV 0&nbsp;%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for nimi, hinta in rivit %}
+                <tr>
+                    <td>{{ nimi }}</td>
+                    <td style="text-align:right">
+                        <input type="number" step="0.01" min="0"
+                               name="hinta" data-kaupunki="{{ nimi }}"
+                               value="{{ hinta }}" style="max-width:140px; text-align:right">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="actions" style="margin-top:1rem">
+            <button type="submit">💾 Tallenna kaikki muutokset</button>
+            <a href="{{ url_for('index') }}" class="btn secondary" style="display:inline-block; text-decoration:none">Takaisin laskuriin</a>
+        </div>
+        <div id="flashContainer"></div>
+    </form>
+</div>
+
+<script>
+const form = document.getElementById('hinnatForm');
+const flashContainer = document.getElementById('flashContainer');
+
+function flash(msg, ok = false) {
+    flashContainer.innerHTML = `<div class="flash ${ok ? 'success-flash' : ''}" style="margin-top:1rem">${msg}</div>`;
+    setTimeout(() => flashContainer.innerHTML = '', 4000);
+}
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const hinnat = {};
+    document.querySelectorAll('input[name="hinta"]').forEach(i => {
+        const k = i.dataset.kaupunki;
+        const v = parseFloat(i.value);
+        if (!isNaN(v) && v > 0) hinnat[k] = v;
+    });
+    const r = await fetch('/api/hinnat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hinnat })
+    });
+    const d = await r.json();
+    if (!r.ok) { flash(d.error || 'Tallennus epäonnistui'); return; }
+    flash(`Tallennettu: ${d.paivitetyt} kaupunkia päivitetty.`, true);
+});
+</script>
+{% endblock %}

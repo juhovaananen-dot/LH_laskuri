@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Tallennetut laskelmat — LH-Laskuri{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Tallennetut laskelmat <small style="color:#6b7680; font-weight:normal; font-size:0.9rem">(ALV 0&nbsp;%)</small></h2>
+    {% if laskelmat %}
+    <table>
+        <thead>
+            <tr>
+                <th>Pvm</th>
+                <th>Taloyhtiö</th>
+                <th>Kaupunki</th>
+                <th style="text-align:right">As+yl.</th>
+                <th style="text-align:right">MWh/v</th>
+                <th style="text-align:right">Vuosisäästö</th>
+                <th style="text-align:right">Vuosimaksu</th>
+                <th style="text-align:right">Kertamaksu</th>
+                <th style="text-align:right">Netto 6v</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in laskelmat %}
+            <tr>
+                <td>{{ l.aikaleima[:10] }}</td>
+                <td>
+                    <strong>{{ l.as_oy_nimi }}</strong>
+                    {% if l.yhteyshenkilo %}<br><small style="color:#6b7680">{{ l.yhteyshenkilo }}</small>{% endif %}
+                </td>
+                <td>{{ l.kaupunki }}</td>
+                <td style="text-align:right">{{ l.asuntojen_maara }}{% if l.yleistilojen_maara %} + {{ l.yleistilojen_maara }}{% endif %}</td>
+                <td style="text-align:right">{{ "%.1f"|format(l.kulutus_mwh) }}</td>
+                <td style="text-align:right">
+                    {{ "{:,.0f}".format(l.get('brutto_saasto_eur', l.get('saasto_eur', 0))).replace(",", " ") }} €
+                </td>
+                <td style="text-align:right">
+                    {% if l.get('vuosimaksu_yht_eur') is not none %}
+                        {{ "{:,.0f}".format(l.vuosimaksu_yht_eur).replace(",", " ") }} €
+                    {% else %}–{% endif %}
+                </td>
+                <td style="text-align:right">
+                    {% if l.get('kertamaksu_yht_eur') is not none %}
+                        {{ "{:,.0f}".format(l.kertamaksu_yht_eur).replace(",", " ") }} €
+                    {% else %}–{% endif %}
+                </td>
+                <td style="text-align:right; color:#0b6e4f; font-weight:600">
+                    {% if l.get('kaudet_netto_eur') is not none %}
+                        {{ "{:,.0f}".format(l.kaudet_netto_eur).replace(",", " ") }} €
+                        <br><small style="color:#6b7680; font-weight:normal">{{ l.get('sopimuskausi_vuodet', 6) }}v yhteensä</small>
+                    {% else %}–{% endif %}
+                </td>
+                <td>
+                    <form action="{{ url_for('poista_laskelma', lid=l.id) }}" method="post" onsubmit="return confirm('Poistetaanko laskelma?')" style="margin:0">
+                        <button type="submit" class="danger" style="padding:0.3rem 0.6rem; font-size:0.8rem">Poista</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>Ei vielä tallennettuja laskelmia.</p>
+        <a class="btn" href="{{ url_for('index') }}">Tee ensimmäinen laskelma</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Laskuri — LH-Laskuri{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Taloyhtiön säästöpotentiaali</h2>
+    <div class="info-box">
+        Valitse kaupunki, syötä taloyhtiön tiedot ja vuosikulutus.
+        Laskuri arvioi potentiaalisen säästön <strong>{{ saasto_oletus_prosentti }} %</strong>:n säästöolettamalla (v1).
+        Kaikki hinnat ja kustannukset ovat <strong>ALV 0&nbsp;%</strong>.
+    </div>
+
+    <form id="laskuriForm">
+        <h2>Asiakastiedot</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="as_oy_nimi">Taloyhtiön nimi *</label>
+                <input type="text" id="as_oy_nimi" name="as_oy_nimi" required placeholder="As Oy Esimerkki">
+            </div>
+            <div class="form-group">
+                <label for="yhteyshenkilo">Yhteyshenkilö</label>
+                <input type="text" id="yhteyshenkilo" name="yhteyshenkilo" placeholder="Matti Meikäläinen">
+            </div>
+            <div class="form-group">
+                <label for="email">Sähköposti</label>
+                <input type="email" id="email" name="email" placeholder="matti@esimerkki.fi">
+            </div>
+            <div class="form-group">
+                <label for="puhelin">Puhelin</label>
+                <input type="tel" id="puhelin" name="puhelin" placeholder="040 123 4567">
+            </div>
+        </div>
+
+        <h2>Kohteen tiedot</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="kaupunki">Kaupunki *</label>
+                <select id="kaupunki" name="kaupunki" required>
+                    <option value="">-- Valitse kaupunki --</option>
+                    {% for kaupunki in kaupungit %}
+                        <option value="{{ kaupunki }}">{{ kaupunki }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="energia_hinta_eur_per_mwh">Kaukolämmön hinta (€/MWh, ALV 0&nbsp;%) *</label>
+                <input type="number" id="energia_hinta_eur_per_mwh" name="energia_hinta_eur_per_mwh"
+                       step="0.0001" min="0" required placeholder="esim. 63.77">
+                <div class="hint">
+                    Täyttyy automaattisesti kun valitset kaupungin. Voit yliajaa tarkemmalla hinnalla.
+                    Kausihinnoitelluissa kaupungeissa käytetään 12 kk keskiarvoa.
+                    <a href="#" id="tallennaHintaLink" style="display:none; margin-left:0.5rem">💾 Tallenna kaupungille</a>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="kulutus_mwh">Kaukolämmön vuosikulutus (MWh) *</label>
+                <input type="number" id="kulutus_mwh" name="kulutus_mwh" step="0.1" min="0" required placeholder="esim. 450">
+            </div>
+            <div class="form-group">
+                <label for="asuntojen_maara">Asuntojen määrä *</label>
+                <input type="number" id="asuntojen_maara" name="asuntojen_maara" min="1" required placeholder="esim. 32">
+            </div>
+            <div class="form-group">
+                <label for="yleistilojen_maara">Yleistilojen määrä</label>
+                <input type="number" id="yleistilojen_maara" name="yleistilojen_maara" min="0" placeholder="esim. 2">
+                <div class="hint">Esim. porrashuoneet, saunaosasto, talopesula</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="muistiinpanot">Muistiinpanot</label>
+            <textarea id="muistiinpanot" name="muistiinpanot" rows="2" placeholder="Vapaat muistiinpanot kohteesta..."></textarea>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Laske säästö</button>
+            <button type="button" class="secondary" id="tallennaBtn" disabled>Tallenna laskelma</button>
+            <button type="reset" class="secondary" id="tyhjennaBtn">Tyhjennä</button>
+        </div>
+    </form>
+
+    <div id="tuloksetContainer" style="display:none;">
+        <div class="result-box">
+            <h2 style="margin-top:0">Laskelman tulos</h2>
+
+            <h3 style="color:#0b6e4f; margin-bottom:0.4rem; font-size:1rem">Kaukolämmön kustannukset (ALV 0&nbsp;%)</h3>
+            <div class="result-row">
+                <span class="label">Kaukolämmön hinta</span>
+                <span class="value" id="rEnergiaHinta">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Nykyinen vuosikustannus</span>
+                <span class="value" id="rNykyinen">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Arvioitu uusi vuosikustannus</span>
+                <span class="value" id="rUusi">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Vuosisäästö (<span id="rProsentti">10</span> %)</span>
+                <span class="value" id="rBruttoSaasto">–</span>
+            </div>
+
+            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Palvelun kertamaksu</h3>
+            <div class="result-row">
+                <span class="label">Kiinteä aloituskulu</span>
+                <span class="value" id="rKmKiintea">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Tilakohtainen osuus <small style="color:#6b7680">(asunnot + yleistilat) / 2 × 43 €</small></span>
+                <span class="value" id="rKmTila">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label"><strong>Kertamaksu yhteensä</strong></span>
+                <span class="value" id="rKmYht">–</span>
+            </div>
+
+            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Vuosittainen palvelumaksu</h3>
+            <div class="result-row">
+                <span class="label">Kiinteä vuosimaksu</span>
+                <span class="value" id="rVmKiintea">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Tilakohtainen osuus <small style="color:#6b7680">(asunnot + yleistilat) / 2 × 19 €</small></span>
+                <span class="value" id="rVmTila">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label"><strong>Vuosimaksu yhteensä</strong></span>
+                <span class="value" id="rVmYht">–</span>
+            </div>
+
+            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Vuosittainen netto (toistuva)</h3>
+            <div class="result-row">
+                <span class="label">Vuosisäästö − vuosimaksu</span>
+                <span class="value" id="rNettoVuosittainen">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Nettotulos 1. vuonna (sis. kertamaksun)</span>
+                <span class="value" id="rNetto1v">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Takaisinmaksuaika</span>
+                <span class="value" id="rTakaisinmaksu">–</span>
+            </div>
+
+            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">
+                Sopimuskausi <span id="rKausiVuodet">6</span> vuotta
+            </h3>
+            <div class="result-row">
+                <span class="label">Säästöt yhteensä</span>
+                <span class="value" id="rKaudetSaastot">–</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Palvelumaksut yhteensä (kertamaksu + vuosimaksut)</span>
+                <span class="value" id="rKaudetKustannukset">–</span>
+            </div>
+
+            <div class="result-highlight">
+                <div>Nettosäästö koko sopimuskaudelta (<span id="rKausiVuodet2">6</span> v)</div>
+                <span class="amount" id="rKaudetNetto">0 €</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="flashContainer"></div>
+</div>
+
+<script>
+const form = document.getElementById('laskuriForm');
+const kaupunkiSelect = document.getElementById('kaupunki');
+const energiaHintaInput = document.getElementById('energia_hinta_eur_per_mwh');
+const tallennaHintaLink = document.getElementById('tallennaHintaLink');
+const tuloksetContainer = document.getElementById('tuloksetContainer');
+const tallennaBtn = document.getElementById('tallennaBtn');
+const flashContainer = document.getElementById('flashContainer');
+
+let viimeisinTulos = null;
+let kaupunkiOletusHinta = null;
+
+function eur(x) {
+    return new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(x);
+}
+
+function kuukaudet(kk) {
+    if (!kk || kk <= 0) return '–';
+    if (kk < 12) return `${kk.toFixed(1)} kk`;
+    const v = Math.floor(kk / 12);
+    const j = Math.round(kk - v * 12);
+    return j > 0 ? `${v} v ${j} kk` : `${v} v`;
+}
+
+function flash(msg, ok = false) {
+    flashContainer.innerHTML = `<div class="flash ${ok ? 'success-flash' : ''}">${msg}</div>`;
+    setTimeout(() => flashContainer.innerHTML = '', 4000);
+}
+
+async function lataaKaupunginHinta() {
+    const k = kaupunkiSelect.value;
+    if (!k) {
+        energiaHintaInput.value = '';
+        kaupunkiOletusHinta = null;
+        tallennaHintaLink.style.display = 'none';
+        return;
+    }
+    try {
+        const r = await fetch(`/api/kaupunki/${encodeURIComponent(k)}`);
+        const d = await r.json();
+        energiaHintaInput.value = d.energia_hinta_eur_per_mwh;
+        kaupunkiOletusHinta = d.energia_hinta_eur_per_mwh;
+        tallennaHintaLink.style.display = 'none';
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+kaupunkiSelect.addEventListener('change', lataaKaupunginHinta);
+
+energiaHintaInput.addEventListener('input', () => {
+    const k = kaupunkiSelect.value;
+    const v = parseFloat(energiaHintaInput.value);
+    if (!k || !v || isNaN(v)) { tallennaHintaLink.style.display = 'none'; return; }
+    if (kaupunkiOletusHinta !== null && Math.abs(v - kaupunkiOletusHinta) > 0.001) {
+        tallennaHintaLink.style.display = 'inline';
+        tallennaHintaLink.textContent = `💾 Tallenna ${v} €/MWh kaupungille ${k}`;
+    } else {
+        tallennaHintaLink.style.display = 'none';
+    }
+});
+
+tallennaHintaLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const k = kaupunkiSelect.value;
+    const v = parseFloat(energiaHintaInput.value);
+    const r = await fetch(`/api/kaupunki/${encodeURIComponent(k)}/hinta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ energia_hinta_eur_per_mwh: v })
+    });
+    const d = await r.json();
+    if (!r.ok) { flash(d.error || 'Hinnan tallennus epäonnistui'); return; }
+    kaupunkiOletusHinta = d.energia_hinta_eur_per_mwh;
+    tallennaHintaLink.style.display = 'none';
+    flash(`Hinta ${v} €/MWh tallennettu kaupungille ${k}`, true);
+});
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+        kaupunki: kaupunkiSelect.value,
+        energia_hinta_eur_per_mwh: parseFloat(energiaHintaInput.value || 0),
+        kulutus_mwh: parseFloat(document.getElementById('kulutus_mwh').value || 0),
+        asuntojen_maara: parseInt(document.getElementById('asuntojen_maara').value || 0),
+        yleistilojen_maara: parseInt(document.getElementById('yleistilojen_maara').value || 0)
+    };
+    const r = await fetch('/api/laske', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (!r.ok) { flash(d.error || 'Laskenta epäonnistui'); return; }
+
+    viimeisinTulos = d;
+    document.getElementById('rEnergiaHinta').textContent = `${d.energia_hinta_eur_per_mwh} €/MWh`;
+    document.getElementById('rNykyinen').textContent = eur(d.nykyinen_kustannus_eur);
+    document.getElementById('rUusi').textContent = eur(d.uusi_kustannus_eur);
+    document.getElementById('rProsentti').textContent = d.saasto_prosentti;
+    document.getElementById('rBruttoSaasto').textContent = eur(d.brutto_saasto_eur);
+
+    document.getElementById('rKmKiintea').textContent = eur(d.kertamaksu_kiintea_eur);
+    document.getElementById('rKmTila').textContent = eur(d.kertamaksu_tilakohtainen_eur);
+    document.getElementById('rKmYht').textContent = eur(d.kertamaksu_yht_eur);
+
+    document.getElementById('rVmKiintea').textContent = eur(d.vuosimaksu_kiintea_eur);
+    document.getElementById('rVmTila').textContent = eur(d.vuosimaksu_tilakohtainen_eur);
+    document.getElementById('rVmYht').textContent = eur(d.vuosimaksu_yht_eur);
+
+    document.getElementById('rNettoVuosittainen').textContent = eur(d.netto_saasto_vuosittainen_eur);
+    document.getElementById('rNetto1v').textContent = eur(d.netto_saasto_1v_eur);
+    document.getElementById('rTakaisinmaksu').textContent = kuukaudet(d.takaisinmaksu_kk);
+
+    document.getElementById('rKausiVuodet').textContent = d.sopimuskausi_vuodet;
+    document.getElementById('rKausiVuodet2').textContent = d.sopimuskausi_vuodet;
+    document.getElementById('rKaudetSaastot').textContent = eur(d.kaudet_saastot_eur);
+    document.getElementById('rKaudetKustannukset').textContent = eur(d.kaudet_kustannukset_eur);
+    document.getElementById('rKaudetNetto').textContent = eur(d.kaudet_netto_eur);
+
+    tuloksetContainer.style.display = 'block';
+    tallennaBtn.disabled = false;
+    tuloksetContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+tallennaBtn.addEventListener('click', async () => {
+    if (!viimeisinTulos) return;
+    const payload = {
+        as_oy_nimi: document.getElementById('as_oy_nimi').value.trim(),
+        yhteyshenkilo: document.getElementById('yhteyshenkilo').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        puhelin: document.getElementById('puhelin').value.trim(),
+        kaupunki: kaupunkiSelect.value,
+        energia_hinta_eur_per_mwh: parseFloat(energiaHintaInput.value || 0),
+        asuntojen_maara: parseInt(document.getElementById('asuntojen_maara').value || 0),
+        yleistilojen_maara: parseInt(document.getElementById('yleistilojen_maara').value || 0),
+        kulutus_mwh: parseFloat(document.getElementById('kulutus_mwh').value || 0),
+        muistiinpanot: document.getElementById('muistiinpanot').value.trim()
+    };
+    if (!payload.as_oy_nimi) { flash('Anna taloyhtiön nimi tallennusta varten'); return; }
+    if (!payload.asuntojen_maara) { flash('Anna asuntojen määrä'); return; }
+    const r = await fetch('/api/tallenna', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (!r.ok) { flash(d.error || 'Tallennus epäonnistui'); return; }
+    flash(`Laskelma tallennettu: ${d.laskelma.as_oy_nimi}`, true);
+});
+
+document.getElementById('tyhjennaBtn').addEventListener('click', () => {
+    tuloksetContainer.style.display = 'none';
+    tallennaHintaLink.style.display = 'none';
+    tallennaBtn.disabled = true;
+    viimeisinTulos = null;
+    kaupunkiOletusHinta = null;
+});
+</script>
+{% endblock %}
