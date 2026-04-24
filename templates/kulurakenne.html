@@ -1,63 +1,94 @@
 {% extends "base.html" %}
 {% block title %}Kulurakenne — LH-Laskuri{% endblock %}
 
+{% macro eur(x) -%}{{ "{:,.2f}".format(x).replace(",", " ").replace(".", ",") }} €{%- endmacro %}
+
 {% block content %}
 <div class="card">
-    <h2>Palvelun kulurakenne <small style="color:#6b7680; font-weight:normal; font-size:0.9rem">(sisäinen, ALV 0&nbsp;%)</small></h2>
+    <h2>Palvelun kulurakenne <small style="color:#6b7680; font-weight:normal; font-size:0.9rem">(sisäinen, Leanheat 1.1.2025, sitoutuminen 100+, ALV 0&nbsp;%)</small></h2>
     <div class="info-box">
-        Tämä sivu kuvaa <strong>palvelun hinnoittelun</strong>, jolla laskuri laskee asiakaskohtaiset
+        Tämä sivu kuvaa <strong>palvelun hinnoittelun</strong>, jonka pohjalta laskuri laskee asiakaskohtaiset
         kerta- ja vuosimaksut. Tämä näkymä on tarkoitettu sisäiseen käyttöön — asiakkaalle näytetään
         Laskuri-välilehdellä vain selkeä säästönäkymä.
+        <br><br>
+        Yksikkömäärä <code>n = (asunnot + yleistilat) / 2</code> = antureiden määrä.
     </div>
 
-    <h3 style="color:#0b6e4f">Kertamaksu (maksetaan kerran sopimusta tehdessä)</h3>
+    <h3 style="color:#0b6e4f">Kertamaksu — laitteet ja asennus (kerta-investointi)</h3>
     <table>
         <thead>
             <tr>
                 <th>Erä</th>
-                <th style="text-align:right">Arvo</th>
+                <th>Määrä</th>
+                <th style="text-align:right">Yksikköhinta</th>
+                <th style="text-align:right">Kaava</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>Kiinteä aloituskulu</td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} €</strong></td>
+                <td>Etäohjattava lämmönsäädin</td>
+                <td>1 kpl</td>
+                <td style="text-align:right">{{ eur(lammonsaadin) }}</td>
+                <td style="text-align:right"><code>{{ eur(lammonsaadin) }}</code></td>
             </tr>
             <tr>
-                <td>Tilakohtainen osuus per ½ tilaa
-                    <br><small style="color:#6b7680">(asunnot + yleistilat) / 2 × tämä</small>
+                <td>Lämmönsäätimen asennus + Leanheat-yhteyden varmistus</td>
+                <td>1 kpl</td>
+                <td style="text-align:right">{{ eur(lammonsaadin_asennus) }}</td>
+                <td style="text-align:right"><code>{{ eur(lammonsaadin_asennus) }}</code></td>
+            </tr>
+            <tr>
+                <td>Lämpötila- ja kosteusanturi (huoneistoanturi)</td>
+                <td>n kpl</td>
+                <td style="text-align:right">{{ eur(anturi) }}</td>
+                <td style="text-align:right"><code>n × {{ eur(anturi) }}</code></td>
+            </tr>
+            <tr>
+                <td>Antureiden asennus</td>
+                <td>n kpl</td>
+                <td style="text-align:right">{{ eur(anturi_asennus) }}</td>
+                <td style="text-align:right"><code>n × {{ eur(anturi_asennus) }}</code></td>
+            </tr>
+            <tr>
+                <td>Palvelun käyttöönotto
+                    <br><small style="color:#6b7680">käyttöpaikan minimi {{ eur(kayttoonotto_min) }}, maksimi {{ eur(kayttoonotto_max) }}</small>
                 </td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</strong></td>
+                <td>n kpl</td>
+                <td style="text-align:right">{{ eur(kayttoonotto_per_yks) }}</td>
+                <td style="text-align:right"><code>clamp(n × {{ eur(kayttoonotto_per_yks) }}; {{ eur(kayttoonotto_min) }}; {{ eur(kayttoonotto_max) }})</code></td>
             </tr>
         </tbody>
     </table>
-    <p style="margin-top:0.5rem">
-        <strong>Kaava:</strong> <code>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} € + ((asunnot + yleistilat) / 2) × {{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</code>
-    </p>
 
-    <h3 style="color:#0b6e4f; margin-top:1.5rem">Vuosimaksu (toistuva)</h3>
+    <h3 style="color:#0b6e4f; margin-top:1.5rem">Vuosimaksu — palvelun käyttö (toistuva, porrastettu)</h3>
     <table>
         <thead>
             <tr>
-                <th>Erä</th>
-                <th style="text-align:right">Arvo</th>
+                <th>Porras</th>
+                <th>Määrä</th>
+                <th style="text-align:right">€/yksikkö/v</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>Kiinteä vuosimaksu</td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} €</strong></td>
+                <td>1 – {{ vuosimaksu_taso1_raja }} yksikköä</td>
+                <td>min(n, {{ vuosimaksu_taso1_raja }})</td>
+                <td style="text-align:right">{{ eur(vuosimaksu_taso1) }}</td>
             </tr>
             <tr>
-                <td>Tilakohtainen osuus per ½ tilaa
-                    <br><small style="color:#6b7680">(asunnot + yleistilat) / 2 × tämä</small>
-                </td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</strong></td>
+                <td>{{ vuosimaksu_taso1_raja + 1 }} → (vain ylimenevät)</td>
+                <td>max(0, n − {{ vuosimaksu_taso1_raja }})</td>
+                <td style="text-align:right">{{ eur(vuosimaksu_taso2) }}</td>
+            </tr>
+            <tr>
+                <td colspan="2"><strong>Käyttöpaikan minimi vuosimaksu</strong></td>
+                <td style="text-align:right"><strong>{{ eur(vuosimaksu_min) }}</strong></td>
             </tr>
         </tbody>
     </table>
     <p style="margin-top:0.5rem">
-        <strong>Kaava:</strong> <code>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} € + ((asunnot + yleistilat) / 2) × {{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</code>
+        <strong>Kaava:</strong>
+        <code>vuosimaksu = max(min(n,{{ vuosimaksu_taso1_raja }}) × {{ eur(vuosimaksu_taso1) }} + max(0,n−{{ vuosimaksu_taso1_raja }}) × {{ eur(vuosimaksu_taso2) }};  {{ eur(vuosimaksu_min) }})</code>
     </p>
 
     <h3 style="color:#0b6e4f; margin-top:1.5rem">Muut perusparametrit</h3>
@@ -75,38 +106,67 @@
     </table>
 </div>
 
+{% for esim in esimerkit %}
 <div class="card">
-    <h2>Esimerkkilaskelma</h2>
-    <p>
-        Taloyhtiö, jossa <strong>{{ esim_asunnot }} asuntoa</strong> ja
-        <strong>{{ esim_yleistilat }} yleistilaa</strong>
-        (yhteensä {{ esim.tilat_yht }}, puolikas {{ "%.1f"|format(esim.tilat_yht / 2) }}).
-    </p>
+    <h2>Esimerkkilaskelma — {{ esim.asunnot }} as + {{ esim.yleistilat }} yt
+        <small style="color:#6b7680; font-weight:normal; font-size:0.9rem">(yht. {{ esim.tilat_yht }}, n = {{ "%.0f"|format(esim.n) if esim.n == esim.n|int else "%.1f"|format(esim.n) }})</small>
+    </h2>
+
+    <h3 style="color:#0b6e4f; font-size:1rem">Kertamaksu</h3>
     <table>
-        <thead>
-            <tr>
-                <th>Erä</th>
-                <th>Kaava</th>
-                <th style="text-align:right">Summa</th>
-            </tr>
-        </thead>
         <tbody>
+            <tr><td>Lämmönsäädin</td><td style="text-align:right">{{ eur(esim.data.lammonsaadin_eur) }}</td></tr>
+            <tr><td>Lämmönsäätimen asennus</td><td style="text-align:right">{{ eur(esim.data.lammonsaadin_asennus_eur) }}</td></tr>
+            <tr><td>Anturit ({{ "%.0f"|format(esim.n) if esim.n == esim.n|int else "%.1f"|format(esim.n) }} × {{ eur(anturi) }})</td><td style="text-align:right">{{ eur(esim.data.anturit_eur) }}</td></tr>
+            <tr><td>Antureiden asennus ({{ "%.0f"|format(esim.n) if esim.n == esim.n|int else "%.1f"|format(esim.n) }} × {{ eur(anturi_asennus) }})</td><td style="text-align:right">{{ eur(esim.data.antureiden_asennus_eur) }}</td></tr>
             <tr>
-                <td>Kertamaksu</td>
-                <td><code>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} € + {{ "%.1f"|format(esim.tilat_yht / 2) }} × {{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</code></td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim.kertamaksu_yht_eur).replace(",", " ") }} €</strong></td>
+                <td>Käyttöönotto
+                    {% set brutto = esim.data.kayttoonotto_brutto_eur %}
+                    {% if brutto < kayttoonotto_min %}
+                        <small style="color:#6b7680">(brutto {{ eur(brutto) }} → minimi)</small>
+                    {% elif brutto > kayttoonotto_max %}
+                        <small style="color:#6b7680">(brutto {{ eur(brutto) }} → maksimi)</small>
+                    {% endif %}
+                </td>
+                <td style="text-align:right">{{ eur(esim.data.kayttoonotto_eur) }}</td>
             </tr>
-            <tr>
-                <td>Vuosimaksu</td>
-                <td><code>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} € + {{ "%.1f"|format(esim.tilat_yht / 2) }} × {{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</code></td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim.vuosimaksu_yht_eur).replace(",", " ") }} € / v</strong></td>
+            <tr style="border-top:2px solid #0b6e4f">
+                <td><strong>Kertamaksu yhteensä</strong></td>
+                <td style="text-align:right"><strong>{{ eur(esim.data.kertamaksu_yht_eur) }}</strong></td>
             </tr>
-            <tr>
-                <td>Palvelumaksut yhteensä {{ sopimuskausi_vuodet }} vuoden sopimuskaudelta</td>
-                <td><code>kertamaksu + {{ sopimuskausi_vuodet }} × vuosimaksu</code></td>
-                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim_kausi_yht).replace(",", " ") }} €</strong></td>
+        </tbody>
+    </table>
+
+    <h3 style="color:#0b6e4f; font-size:1rem; margin-top:1.2rem">Vuosimaksu</h3>
+    <table>
+        <tbody>
+            {% if esim.data.vuosimaksu_taso1_eur > 0 %}
+            <tr><td>1–{{ vuosimaksu_taso1_raja }} yksikköä ({{ "%.0f"|format([esim.n, vuosimaksu_taso1_raja]|min) if ([esim.n, vuosimaksu_taso1_raja]|min) == ([esim.n, vuosimaksu_taso1_raja]|min)|int else "%.1f"|format([esim.n, vuosimaksu_taso1_raja]|min) }} × {{ eur(vuosimaksu_taso1) }})</td><td style="text-align:right">{{ eur(esim.data.vuosimaksu_taso1_eur) }}</td></tr>
+            {% endif %}
+            {% if esim.data.vuosimaksu_taso2_eur > 0 %}
+            <tr><td>{{ vuosimaksu_taso1_raja + 1 }}+ yksikköä ({{ "%.0f"|format(esim.n - vuosimaksu_taso1_raja) if (esim.n - vuosimaksu_taso1_raja) == (esim.n - vuosimaksu_taso1_raja)|int else "%.1f"|format(esim.n - vuosimaksu_taso1_raja) }} × {{ eur(vuosimaksu_taso2) }})</td><td style="text-align:right">{{ eur(esim.data.vuosimaksu_taso2_eur) }}</td></tr>
+            {% endif %}
+            {% if esim.data.vuosimaksu_brutto_eur < vuosimaksu_min %}
+            <tr><td><small style="color:#6b7680">Brutto {{ eur(esim.data.vuosimaksu_brutto_eur) }} → korotettu minimiin</small></td><td style="text-align:right"></td></tr>
+            {% endif %}
+            <tr style="border-top:2px solid #0b6e4f">
+                <td><strong>Vuosimaksu yhteensä</strong></td>
+                <td style="text-align:right"><strong>{{ eur(esim.data.vuosimaksu_yht_eur) }} / v</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 style="color:#0b6e4f; font-size:1rem; margin-top:1.2rem">Sopimuskausi {{ sopimuskausi_vuodet }} v yhteensä</h3>
+    <table>
+        <tbody>
+            <tr><td>Kertamaksu</td><td style="text-align:right">{{ eur(esim.data.kertamaksu_yht_eur) }}</td></tr>
+            <tr><td>Vuosimaksut yhteensä ({{ sopimuskausi_vuodet }} × {{ eur(esim.data.vuosimaksu_yht_eur) }})</td><td style="text-align:right">{{ eur(esim.data.vuosimaksu_yht_eur * sopimuskausi_vuodet) }}</td></tr>
+            <tr style="border-top:2px solid #0b6e4f">
+                <td><strong>Palvelumaksut yhteensä {{ sopimuskausi_vuodet }} v</strong></td>
+                <td style="text-align:right"><strong>{{ eur(esim.kausi_yht) }}</strong></td>
             </tr>
         </tbody>
     </table>
 </div>
+{% endfor %}
 {% endblock %}
