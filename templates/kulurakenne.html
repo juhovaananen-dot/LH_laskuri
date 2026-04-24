@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Kulurakenne — LH-Laskuri{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Palvelun kulurakenne <small style="color:#6b7680; font-weight:normal; font-size:0.9rem">(sisäinen, ALV 0&nbsp;%)</small></h2>
+    <div class="info-box">
+        Tämä sivu kuvaa <strong>palvelun hinnoittelun</strong>, jolla laskuri laskee asiakaskohtaiset
+        kerta- ja vuosimaksut. Tämä näkymä on tarkoitettu sisäiseen käyttöön — asiakkaalle näytetään
+        Laskuri-välilehdellä vain selkeä säästönäkymä.
+    </div>
+
+    <h3 style="color:#0b6e4f">Kertamaksu (maksetaan kerran sopimusta tehdessä)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Erä</th>
+                <th style="text-align:right">Arvo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Kiinteä aloituskulu</td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} €</strong></td>
+            </tr>
+            <tr>
+                <td>Tilakohtainen osuus per ½ tilaa
+                    <br><small style="color:#6b7680">(asunnot + yleistilat) / 2 × tämä</small>
+                </td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin-top:0.5rem">
+        <strong>Kaava:</strong> <code>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} € + ((asunnot + yleistilat) / 2) × {{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</code>
+    </p>
+
+    <h3 style="color:#0b6e4f; margin-top:1.5rem">Vuosimaksu (toistuva)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Erä</th>
+                <th style="text-align:right">Arvo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Kiinteä vuosimaksu</td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} €</strong></td>
+            </tr>
+            <tr>
+                <td>Tilakohtainen osuus per ½ tilaa
+                    <br><small style="color:#6b7680">(asunnot + yleistilat) / 2 × tämä</small>
+                </td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="margin-top:0.5rem">
+        <strong>Kaava:</strong> <code>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} € + ((asunnot + yleistilat) / 2) × {{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</code>
+    </p>
+
+    <h3 style="color:#0b6e4f; margin-top:1.5rem">Muut perusparametrit</h3>
+    <table>
+        <tbody>
+            <tr>
+                <td>Säästöolettama</td>
+                <td style="text-align:right"><strong>{{ saasto_oletus_prosentti }} %</strong> kaukolämmön kustannuksista</td>
+            </tr>
+            <tr>
+                <td>Sopimuskausi</td>
+                <td style="text-align:right"><strong>{{ sopimuskausi_vuodet }} vuotta</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Esimerkkilaskelma</h2>
+    <p>
+        Taloyhtiö, jossa <strong>{{ esim_asunnot }} asuntoa</strong> ja
+        <strong>{{ esim_yleistilat }} yleistilaa</strong>
+        (yhteensä {{ esim.tilat_yht }}, puolikas {{ "%.1f"|format(esim.tilat_yht / 2) }}).
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Erä</th>
+                <th>Kaava</th>
+                <th style="text-align:right">Summa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Kertamaksu</td>
+                <td><code>{{ "{:,.0f}".format(kertamaksu_kiintea).replace(",", " ") }} € + {{ "%.1f"|format(esim.tilat_yht / 2) }} × {{ "{:,.0f}".format(kertamaksu_per_tila).replace(",", " ") }} €</code></td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim.kertamaksu_yht_eur).replace(",", " ") }} €</strong></td>
+            </tr>
+            <tr>
+                <td>Vuosimaksu</td>
+                <td><code>{{ "{:,.0f}".format(vuosimaksu_kiintea).replace(",", " ") }} € + {{ "%.1f"|format(esim.tilat_yht / 2) }} × {{ "{:,.0f}".format(vuosimaksu_per_tila).replace(",", " ") }} €</code></td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim.vuosimaksu_yht_eur).replace(",", " ") }} € / v</strong></td>
+            </tr>
+            <tr>
+                <td>Palvelumaksut yhteensä {{ sopimuskausi_vuodet }} vuoden sopimuskaudelta</td>
+                <td><code>kertamaksu + {{ sopimuskausi_vuodet }} × vuosimaksu</code></td>
+                <td style="text-align:right"><strong>{{ "{:,.0f}".format(esim_kausi_yht).replace(",", " ") }} €</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

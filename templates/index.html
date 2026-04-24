@@ -81,9 +81,30 @@
 
     <div id="tuloksetContainer" style="display:none;">
         <div class="result-box">
-            <h2 style="margin-top:0">Laskelman tulos</h2>
+            <h2 style="margin-top:0">Säästölaskelma asiakkaalle</h2>
+            <div class="info-box" style="margin-bottom:1rem">
+                Kaikki summat <strong>ALV 0&nbsp;%</strong>. Säästöarvio perustuu
+                <strong> <span id="rProsentti">10</span>&nbsp;% </strong> säästöolettamaan
+                kaukolämmön kustannuksista.
+            </div>
 
-            <h3 style="color:#0b6e4f; margin-bottom:0.4rem; font-size:1rem">Kaukolämmön kustannukset (ALV 0&nbsp;%)</h3>
+            <div class="result-highlight" style="background:#0b6e4f; color:#fff">
+                <div style="font-size:0.95rem; opacity:0.9">Kokonaissäästö koko sopimuskaudelta (<span id="rKausiVuodet2">6</span> v)</div>
+                <span class="amount" id="rKaudetNetto" style="color:#fff">0 €</span>
+            </div>
+
+            <div class="grid-2" style="margin-top:1rem">
+                <div class="result-box" style="background:#f4f8f6">
+                    <div style="color:#6b7680; font-size:0.85rem">Säästö / vuosi</div>
+                    <div style="font-size:1.6rem; font-weight:700; color:#0b6e4f" id="rNettoVuosittainen">–</div>
+                </div>
+                <div class="result-box" style="background:#f4f8f6">
+                    <div style="color:#6b7680; font-size:0.85rem">Säästö / kuukausi</div>
+                    <div style="font-size:1.6rem; font-weight:700; color:#0b6e4f" id="rNettoKuukausi">–</div>
+                </div>
+            </div>
+
+            <h3 style="color:#0b6e4f; margin:1.4rem 0 0.4rem; font-size:1rem">Kaukolämmön kustannukset</h3>
             <div class="result-row">
                 <span class="label">Kaukolämmön hinta</span>
                 <span class="value" id="rEnergiaHinta">–</span>
@@ -97,53 +118,25 @@
                 <span class="value" id="rUusi">–</span>
             </div>
             <div class="result-row">
-                <span class="label">Vuosisäästö (<span id="rProsentti">10</span> %)</span>
-                <span class="value" id="rBruttoSaasto">–</span>
+                <span class="label"><strong>Vuosisäästö (brutto)</strong></span>
+                <span class="value" id="rBruttoSaasto" style="color:#0b6e4f"><strong>–</strong></span>
             </div>
 
-            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Palvelun kertamaksu</h3>
+            <h3 style="color:#0b6e4f; margin:1.4rem 0 0.4rem; font-size:1rem">Palvelumaksut</h3>
             <div class="result-row">
-                <span class="label">Kiinteä aloituskulu</span>
-                <span class="value" id="rKmKiintea">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Tilakohtainen osuus <small style="color:#6b7680">(asunnot + yleistilat) / 2 × 43 €</small></span>
-                <span class="value" id="rKmTila">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label"><strong>Kertamaksu yhteensä</strong></span>
+                <span class="label">Aloituskulu (kertamaksu)</span>
                 <span class="value" id="rKmYht">–</span>
             </div>
-
-            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Vuosittainen palvelumaksu</h3>
             <div class="result-row">
-                <span class="label">Kiinteä vuosimaksu</span>
-                <span class="value" id="rVmKiintea">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Tilakohtainen osuus <small style="color:#6b7680">(asunnot + yleistilat) / 2 × 19 €</small></span>
-                <span class="value" id="rVmTila">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label"><strong>Vuosimaksu yhteensä</strong></span>
+                <span class="label">Vuosimaksu (toistuva)</span>
                 <span class="value" id="rVmYht">–</span>
             </div>
-
-            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">Vuosittainen netto (toistuva)</h3>
-            <div class="result-row">
-                <span class="label">Vuosisäästö − vuosimaksu</span>
-                <span class="value" id="rNettoVuosittainen">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Nettotulos 1. vuonna (sis. kertamaksun)</span>
-                <span class="value" id="rNetto1v">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Takaisinmaksuaika</span>
-                <span class="value" id="rTakaisinmaksu">–</span>
+            <div class="hint" style="margin-top:0.4rem">
+                Palvelumaksun rakenne löytyy
+                <a href="{{ url_for('kulurakenne_sivu') }}">Kulurakenne</a>-välilehdeltä.
             </div>
 
-            <h3 style="color:#0b6e4f; margin:1rem 0 0.4rem; font-size:1rem">
+            <h3 style="color:#0b6e4f; margin:1.4rem 0 0.4rem; font-size:1rem">
                 Sopimuskausi <span id="rKausiVuodet">6</span> vuotta
             </h3>
             <div class="result-row">
@@ -151,13 +144,12 @@
                 <span class="value" id="rKaudetSaastot">–</span>
             </div>
             <div class="result-row">
-                <span class="label">Palvelumaksut yhteensä (kertamaksu + vuosimaksut)</span>
+                <span class="label">Palvelumaksut yhteensä</span>
                 <span class="value" id="rKaudetKustannukset">–</span>
             </div>
-
-            <div class="result-highlight">
-                <div>Nettosäästö koko sopimuskaudelta (<span id="rKausiVuodet2">6</span> v)</div>
-                <span class="amount" id="rKaudetNetto">0 €</span>
+            <div class="result-row">
+                <span class="label">Nettotulos 1. vuonna <small style="color:#6b7680">(sis. aloituskulun)</small></span>
+                <span class="value" id="rNetto1v">–</span>
             </div>
         </div>
     </div>
@@ -267,17 +259,12 @@ form.addEventListener('submit', async (e) => {
     document.getElementById('rProsentti').textContent = d.saasto_prosentti;
     document.getElementById('rBruttoSaasto').textContent = eur(d.brutto_saasto_eur);
 
-    document.getElementById('rKmKiintea').textContent = eur(d.kertamaksu_kiintea_eur);
-    document.getElementById('rKmTila').textContent = eur(d.kertamaksu_tilakohtainen_eur);
     document.getElementById('rKmYht').textContent = eur(d.kertamaksu_yht_eur);
-
-    document.getElementById('rVmKiintea').textContent = eur(d.vuosimaksu_kiintea_eur);
-    document.getElementById('rVmTila').textContent = eur(d.vuosimaksu_tilakohtainen_eur);
     document.getElementById('rVmYht').textContent = eur(d.vuosimaksu_yht_eur);
 
     document.getElementById('rNettoVuosittainen').textContent = eur(d.netto_saasto_vuosittainen_eur);
+    document.getElementById('rNettoKuukausi').textContent = eur(d.netto_saasto_vuosittainen_eur / 12);
     document.getElementById('rNetto1v').textContent = eur(d.netto_saasto_1v_eur);
-    document.getElementById('rTakaisinmaksu').textContent = kuukaudet(d.takaisinmaksu_kk);
 
     document.getElementById('rKausiVuodet').textContent = d.sopimuskausi_vuodet;
     document.getElementById('rKausiVuodet2').textContent = d.sopimuskausi_vuodet;

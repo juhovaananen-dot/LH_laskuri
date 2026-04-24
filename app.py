@@ -261,6 +261,29 @@ def hinnat_sivu():
     return render_template("hinnat.html", rivit=rivit)
 
 
+@app.route("/kulurakenne")
+def kulurakenne_sivu():
+    """Sisäinen sivu palvelun hinnoittelun erittelyyn."""
+    # Esimerkkilaskelma 30 asunnon + 4 yleistilan taloyhtiölle
+    esim_asunnot = 30
+    esim_yleistilat = 4
+    esim = laske_palvelumaksut(esim_asunnot, esim_yleistilat)
+    esim_kausi = esim["kertamaksu_yht_eur"] + esim["vuosimaksu_yht_eur"] * SOPIMUSKAUSI_VUODET
+    return render_template(
+        "kulurakenne.html",
+        kertamaksu_kiintea=KERTAMAKSU_KIINTEA,
+        kertamaksu_per_tila=KERTAMAKSU_PER_TILA,
+        vuosimaksu_kiintea=VUOSIMAKSU_KIINTEA,
+        vuosimaksu_per_tila=VUOSIMAKSU_PER_TILA,
+        sopimuskausi_vuodet=SOPIMUSKAUSI_VUODET,
+        saasto_oletus_prosentti=int(SAASTO_OLETUS * 100),
+        esim_asunnot=esim_asunnot,
+        esim_yleistilat=esim_yleistilat,
+        esim=esim,
+        esim_kausi_yht=round(esim_kausi, 2),
+    )
+
+
 @app.route("/api/tallenna", methods=["POST"])
 def api_tallenna():
     """Tallenna asiakkaan laskelma."""
