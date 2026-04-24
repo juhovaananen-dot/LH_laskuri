@@ -122,35 +122,6 @@
                 <span class="value" id="rBruttoSaasto" style="color:#0b6e4f"><strong>–</strong></span>
             </div>
 
-            <h3 style="color:#0b6e4f; margin:1.4rem 0 0.4rem; font-size:1rem">Palvelumaksut</h3>
-            <div class="result-row">
-                <span class="label">Aloituskulu (kertamaksu)</span>
-                <span class="value" id="rKmYht">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Vuosimaksu (toistuva)</span>
-                <span class="value" id="rVmYht">–</span>
-            </div>
-            <div class="hint" style="margin-top:0.4rem">
-                Palvelumaksun rakenne löytyy
-                <a href="{{ url_for('kulurakenne_sivu') }}">Kulurakenne</a>-välilehdeltä.
-            </div>
-
-            <h3 style="color:#0b6e4f; margin:1.4rem 0 0.4rem; font-size:1rem">
-                Sopimuskausi <span id="rKausiVuodet">6</span> vuotta
-            </h3>
-            <div class="result-row">
-                <span class="label">Säästöt yhteensä</span>
-                <span class="value" id="rKaudetSaastot">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Palvelumaksut yhteensä</span>
-                <span class="value" id="rKaudetKustannukset">–</span>
-            </div>
-            <div class="result-row">
-                <span class="label">Nettotulos 1. vuonna <small style="color:#6b7680">(sis. aloituskulun)</small></span>
-                <span class="value" id="rNetto1v">–</span>
-            </div>
         </div>
     </div>
 
@@ -259,17 +230,10 @@ form.addEventListener('submit', async (e) => {
     document.getElementById('rProsentti').textContent = d.saasto_prosentti;
     document.getElementById('rBruttoSaasto').textContent = eur(d.brutto_saasto_eur);
 
-    document.getElementById('rKmYht').textContent = eur(d.kertamaksu_yht_eur);
-    document.getElementById('rVmYht').textContent = eur(d.vuosimaksu_yht_eur);
-
     document.getElementById('rNettoVuosittainen').textContent = eur(d.netto_saasto_vuosittainen_eur);
     document.getElementById('rNettoKuukausi').textContent = eur(d.netto_saasto_vuosittainen_eur / 12);
-    document.getElementById('rNetto1v').textContent = eur(d.netto_saasto_1v_eur);
 
-    document.getElementById('rKausiVuodet').textContent = d.sopimuskausi_vuodet;
     document.getElementById('rKausiVuodet2').textContent = d.sopimuskausi_vuodet;
-    document.getElementById('rKaudetSaastot').textContent = eur(d.kaudet_saastot_eur);
-    document.getElementById('rKaudetKustannukset').textContent = eur(d.kaudet_kustannukset_eur);
     document.getElementById('rKaudetNetto').textContent = eur(d.kaudet_netto_eur);
 
     tuloksetContainer.style.display = 'block';
